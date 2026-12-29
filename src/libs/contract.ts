@@ -1,7 +1,7 @@
 import Web3 from 'web3'
 import { Contract } from 'web3-eth-contract/types'
 import { AbiItem } from 'web3-utils'
-import ethers, { Contract as EthersContract } from 'ethers'
+import { ethers, Contract as EthersContract } from 'ethers'
 
 import { getWeb3Instance, getAPI, getAPIKey } from './web3'
 import { SelectedContracts, ABI } from 'components/Playground/types'
@@ -37,7 +37,7 @@ export async function getContract(
   toAddress?: string
 ): Promise<{
   contract: Contract | EthersContract
-  abi: AbiItem | ethers.ethers.ContractInterface
+  abi: AbiItem | ethers.ContractInterface
 } | null> {
   const res = await fetch(
     `${getAPI()}?module=contract&apikey=${getAPIKey()}&action=getabi&address=${address}`
