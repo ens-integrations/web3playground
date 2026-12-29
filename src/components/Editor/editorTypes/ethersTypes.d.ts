@@ -235,6 +235,14 @@ declare class TransactionOrderForkEvent extends ForkEvent {
 }
 declare type EventType = string | Array<string | Array<string>> | EventFilter | ForkEvent
 declare type Listener = (...args: Array<any>) => void
+declare interface EnsResolver {
+  readonly name: string
+  readonly address: string
+  getAddress(coinType?: number): Promise<null | string>
+  getAvatar(): Promise<null | { url: string, linkage: Array<{ type: string, content: string }> }>
+  getContentHash(): Promise<null | string>
+  getText(key: string): Promise<null | string>
+}
 declare abstract class Provider implements OnceBlockable {
   abstract getNetwork(): Promise<Network>
   abstract getBlockNumber(): Promise<number>
@@ -253,6 +261,8 @@ declare abstract class Provider implements OnceBlockable {
   abstract getLogs(filter: Filter): Promise<Array<Log>>
   abstract resolveName(name: string | Promise<string>): Promise<string>
   abstract lookupAddress(address: string | Promise<string>): Promise<string>
+  abstract getResolver(name: string): Promise<null | EnsResolver>
+  abstract getAvatar(nameOrAddress: string): Promise<null | string>
   abstract on(eventName: EventType, listener: Listener): Provider
   abstract once(eventName: EventType, listener: Listener): Provider
   abstract emit(eventName: EventType, ...args: Array<any>): boolean
@@ -833,7 +843,7 @@ declare class Ethers {
     UNSUPPORTED_OPERATION: "UNSUPPORTED_OPERATION"
   }
   getDefaultProvider(network, options): Provider
-  logger: { version: "ethers/5.0.4" }
+  logger: { version: "ethers/5.8.0" }
   providers: {
     AlchemyProvider: typeof AlchemyProvider
     BaseProvider: typeof BaseProvider
@@ -855,7 +865,7 @@ declare class Ethers {
     getNetwork: typeof getNetwork
   }
   utils: utils
-  version: "ethers/5.0.4"
+  version: "ethers/5.8.0"
 }
 
 declare const logger: utils.Logger
